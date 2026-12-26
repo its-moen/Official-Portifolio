@@ -13,7 +13,6 @@
 <body>
 
 <!-- Particle background -->
-<canvas id="pageParticles" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none;"></canvas>
 
 <!-- Preloader -->
 <div class="preloader" id="preloader" aria-hidden="true">
@@ -40,6 +39,10 @@
   <button data-target="contact" aria-label="Contact"><span class="dot-tip">Contact</span></button>
 </nav>
 
+<!-- Page stage -->
+<div class="page-stage" id="pageStage"><div class="stage-inner">
+<canvas id="pageParticles" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none;"></canvas>
+
 <!-- Header -->
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
@@ -52,12 +55,7 @@
       <a href="projects.html" class="nav-link" data-nav="projects">Projects</a>
       <a href="contact.html" class="nav-link nav-cta" data-nav="contact">Contact</a>
     </nav>
-    <div class="mobile-nav-group">
-      <span class="nav-current-label" id="navCurrentLabel">Home</span>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -117,8 +115,11 @@
   <!-- Technologies -->
 <section class="skills" id="tech">
     <div class="wrap">
-      <h2 class="section-heading reveal-lines"><span class="line"><span class="line-inner">My technologies</span></span></h2>
+      <h2 class="section-heading reveal-lines"><span class="line"><span class="line-inner">What I can do</span></span></h2>
+      <p class="skill-intro reveal-up">Software is where I started, but I also fix hardware, handle data, and design interfaces. Pick a group to see the detail.</p>
+      <div class="skill-tabs" id="skillTabs" role="group" aria-label="Filter skills"></div>
       <div class="skill-grid" id="skillGrid"></div>
+      <p class="skill-key" aria-hidden="true"><i class="lvl-dot is-on"></i><i class="lvl-dot is-on"></i><i class="lvl-dot is-on"></i> Expert <i class="lvl-dot is-on"></i><i class="lvl-dot is-on"></i><i class="lvl-dot"></i> Advanced <i class="lvl-dot is-on"></i><i class="lvl-dot"></i><i class="lvl-dot"></i> Working</p>
     </div>
   </section>
 
@@ -195,7 +196,21 @@
     <p>&copy; 2026 Moen. All rights reserved.</p>
   </div>
 </footer>
+</div></div>
 
-<script type="module" src="js/main.js"></script>
+<script>setTimeout(function(){var p=document.getElementById("preloader");if(p)p.classList.add("is-done")},4000)</script>
+<script src="js/general-functions.js" defer></script>
+<script src="content/site-data.js" defer></script>
+<script src="content/components/ParticleField.js" defer></script>
+<script src="content/components/TechBadge.js" defer></script>
+<script src="content/components/StatCounter.js" defer></script>
+<script src="content/components/SkillGroups.js" defer></script>
+<script src="content/components/ServiceCard.js" defer></script>
+<script src="content/components/ProjectCard.js" defer></script>
+<script src="content/components/AccordionItem.js" defer></script>
+<script src="content/components/SocialLink.js" defer></script>
+<script src="js/home-functions.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

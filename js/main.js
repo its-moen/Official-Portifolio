@@ -1,20 +1,4 @@
-/* main.js: home page entry point (loaded as <script type="module">). */
-import { isCoarsePointer } from "./general-functions.js";
-import { initSiteShell } from "./site-shell.js";
-
-import {
-  TECH_LOGOS, STATS, SKILLS, SERVICES, PROJECTS, WHY, SOCIALS,
-} from "../content/site-data.js";
-
-import { renderTechBadge, renderTechDetailPanel, initTechBadges } from "../content/components/TechBadge.js";
-import { renderStat, initStatCounters } from "../content/components/StatCounter.js";
-import { renderSkillRow, initSkillBars } from "../content/components/SkillBar.js";
-import { renderServiceCard } from "../content/components/ServiceCard.js";
-import { renderProjectCard, initProjectTilt } from "../content/components/ProjectCard.js";
-import { renderAccordionItem, initAccordion } from "../content/components/AccordionItem.js";
-import { renderSocialLink } from "../content/components/SocialLink.js";
-
-import { initSectionDotNav, initHeroTyping, initHeroParallax, initSubscribeForm } from "./home-functions.js";
+/* main.js: home page entry point (plain script, works from file://). */
 
 document.addEventListener("DOMContentLoaded", () => {
   initSiteShell();
@@ -27,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initTechBadges(document.getElementById("techTrack"), document.getElementById("techDetail"));
   initStatCounters(document.getElementById("statGrid"));
-  initSkillBars(document.getElementById("skillGrid"));
+  initSkillGroups(document.getElementById("skillTabs"), document.getElementById("skillGrid"));
   initAccordion(document.getElementById("accordion"));
   initProjectTilt(document.getElementById("projectGrid"), { skip: isCoarsePointer() });
 });
@@ -38,9 +22,10 @@ function renderContent() {
   document.getElementById("techDetailSlot").innerHTML = renderTechDetailPanel();
 
   document.getElementById("statGrid").innerHTML = STATS.map(renderStat).join("");
-  document.getElementById("skillGrid").innerHTML = SKILLS.map(renderSkillRow).join("");
+  document.getElementById("skillTabs").innerHTML = renderSkillTabs();
+  document.getElementById("skillGrid").innerHTML = SKILL_GROUPS.map(renderSkillGroup).join("");
   document.getElementById("serviceList").innerHTML = SERVICES.map(renderServiceCard).join("");
-  document.getElementById("projectGrid").innerHTML = PROJECTS.filter((p) => p.featured).map(renderProjectCard).join("");
+  document.getElementById("projectGrid").innerHTML = getFeaturedProjects(PROJECTS).map(renderProjectCard).join("");
   document.getElementById("accordion").innerHTML = WHY.map(renderAccordionItem).join("");
   document.getElementById("footerConnect").insertAdjacentHTML(
     "beforeend",

@@ -1,7 +1,3 @@
-import { initSiteShell } from "./site-shell.js";
-import { SOCIALS } from "../content/site-data.js";
-import { renderSocialLink } from "../content/components/SocialLink.js";
-
 document.addEventListener("DOMContentLoaded", () => {
   initSiteShell();
 

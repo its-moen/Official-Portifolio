@@ -1,7 +1,6 @@
 /* StatCounter.js */
-import { onIntersectOnce, animateNumber } from "../../js/general-functions.js";
 
-export function renderStat(s, i) {
+function renderStat(s, i) {
   return `
     <div class="stat" data-target="${s.value}" data-suffix="${s.suffix}">
       <span class="stat-number" id="stat-${i}">0</span>
@@ -9,7 +8,7 @@ export function renderStat(s, i) {
     </div>`;
 }
 
-export function initStatCounters(root) {
+function initStatCounters(root) {
   root.querySelectorAll(".stat").forEach((statEl) => {
     onIntersectOnce(statEl, (target) => {
       const to = parseInt(target.dataset.target, 10);

@@ -1,5 +1,5 @@
 /* ParticleField.js */
-export function initParticleField(canvas, options = {}) {
+function initParticleField(canvas, options = {}) {
   const ctx = canvas.getContext("2d");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -7,7 +7,7 @@ export function initParticleField(canvas, options = {}) {
     opt: Object.assign(
       {
         count: 110,
-        speed: 3,          // depth units per second (page-wide default: gentle)
+        speed: 8,          // depth units per second (page-wide default: gentle)
         maxSize: 16,        // px, at the closest point
         minAlpha: 0.12,     // never fully invisible, even at max distance
         maxAlpha: 0.55,     // kept low, ambient texture rather than a focal effect

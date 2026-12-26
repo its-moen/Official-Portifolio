@@ -95,7 +95,7 @@ This drives both the homepage's "Featured projects" preview and the full Project
   tone: "plum",                       // "plum" | "navy" | "amber": controls the card color
   image: "",                          // optional: "content/images/my-project.jpg"
   year: "2026",
-  featured: false,                    // true = also shows in the homepage teaser grid
+  priority: 20,                       // lower number shows first; the top three are the homepage Featured projects
   summary: "One sentence for quick reference.",
   description: "The longer paragraph shown on the Projects page detail pane.",
   tech: ["React", "Supabase", "Tailwind"],   // shown as chips on the detail pane
@@ -104,9 +104,9 @@ This drives both the homepage's "Featured projects" preview and the full Project
 }
 ```
 
-That's the whole process: no other file needs to change. New projects appear automatically on the Projects page (in array order: reorder entries to reorder the list). Set `featured: true` on a project to also show it in the homepage's "Featured projects" grid; keep that to a handful so the homepage stays a teaser, not the full catalog.
+That's the whole process: no other file needs to change. New projects appear automatically on the Projects page (in array order: reorder entries to reorder the list). Give a project a `priority` number (lower shows first). The three projects with the lowest numbers become the homepage "Featured projects", and the Projects page follows the same order.
 
-**Current status (Checkpoint 3):** the array has 23 entries. The first 3 (`commerce-app`, `operations-dashboard`, `booking-platform`) are real placeholder content with `featured: true`. The remaining 20 (`project-04` through `project-23`) are empty placeholders: edit their `title`, `role`, `summary`, `description`, `tech`, `image`, and `liveUrl`/`repoUrl` fields directly; everything else about them (color, layout, position) already works.
+**Current status:** the array has 30 entries. The first 3 are the main projects (priority 1 to 3) and the other 27 are sample projects, two per category. Replace the sample titles, descriptions, tech, images and links with your real work.
 
 ### Editing everything else
 
@@ -151,3 +151,48 @@ The relevant code is the `submit` handler in `js/contact.js`: replace the fake s
 - Fill in real `liveUrl` / `repoUrl` / `image` values for each project once you have them.
 - Connect the contact form to a real email service.
 - Replace `profile.png` with your actual photo.
+
+
+## Running locally
+No server needed: double-click index.html or projects.html and it works. Live Server also works. 
+
+## Skills
+Skills live in SKILL_GROUPS in content/site-data.js as category > area > tools. level is 3 (Expert), 2 (Advanced) or 1 (Working). To add a tool, add its name to an area's tools list. To add an area or a whole group, copy an existing block. Group tones are plum, navy, amber or blue. The filter tabs build themselves from the groups.
+
+## Projects page
+projects.html shows category tiles, a search box with suggestions, a Type dropdown and a card grid. Click a card to open its details. Everything is driven by two files:
+
+- content/site-data.js: the PROJECTS array. To add a project, append an object and give it a title (any project whose title contains "add a title" stays hidden), a category and a kind:
+
+      {
+        id: "my-new-project",
+        category: "Websites",
+        kind: "Portfolio web",
+        title: "My new project",
+        role: "React | Node.js",
+        tone: "plum",
+        image: "content/images/my-new-project.jpg",
+        gallery: ["content/images/shot1.jpg", "content/images/shot2.jpg"],
+        year: "2026",
+        priority: 20,
+        summary: "One line used by search.",
+        description: "The full story shown when the card is opened.",
+        tech: ["React", "Node.js"],
+        liveUrl: "https://example.com",
+        repoUrl: "",
+      },
+
+  category must match a tile name exactly, and kind must be one of that category's Type options. Leave image empty to use the category tile art. Leave gallery empty to show three placeholder boxes.
+- content/project-categories.js: the tile list, tile order (CATEGORY_PRIORITY), how many tiles show before More (FEATURED_TILES), the Type options per category (PROJECT_KINDS), search suggestions (SEARCH_WORDS) and photo tiles (TILE_PHOTOS).
+
+A project can be opened directly with projects.html#its-id.
+
+## Mobile menu (3D page push)
+On phones (760px wide or less) the menu button, or a sideways swipe, pushes the page back in 3D and shows the menu. Swipe right to left to open, left to right to close. It works on every page and any page length, and the page returns to the exact spot you left. The menu links are copied automatically from the header nav, so nothing else needs editing.
+
+To add a new page, copy an existing page's structure:
+- wrap the particle canvas, header, main and footer in `<div class="page-stage" id="pageStage"><div class="stage-inner"> ... </div></div>`
+- keep the header toggle button `<button class="nav-toggle" id="navToggle" ...>` and the `#mainNav` links
+- load the same scripts as the other pages (general-functions, site-data, ParticleField, SocialLink, home-functions, site-shell) before the page's own script
+
+Social icons use their company colours (Instagram uses its gradient) and glow on hover. Colours are the `.social-*` rules in css/styles.css.

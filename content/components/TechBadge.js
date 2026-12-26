@@ -1,8 +1,6 @@
 /* TechBadge.js */
-import { animateNumber } from "../../js/general-functions.js";
-import { TECH_DETAILS } from "../site-data.js";
 
-export function renderTechBadge(t) {
+function renderTechBadge(t) {
   return `
     <button type="button" class="tech-badge" style="--badge-color:${t.color}" data-cursor="hover" data-tech="${t.name}">
       <span class="tech-abbr">${t.abbr}</span>
@@ -10,7 +8,7 @@ export function renderTechBadge(t) {
     </button>`;
 }
 
-export function renderTechDetailPanel() {
+function renderTechDetailPanel() {
   return `
     <div class="tech-detail" id="techDetail" hidden>
       <div class="tech-detail-head">
@@ -22,7 +20,7 @@ export function renderTechDetailPanel() {
     </div>`;
 }
 
-export function initTechBadges(trackEl, panelEl) {
+function initTechBadges(trackEl, panelEl) {
   const nameEl = panelEl.querySelector("#techDetailName");
   const pctEl = panelEl.querySelector("#techDetailPct");
   const textEl = panelEl.querySelector("#techDetailText");

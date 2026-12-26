@@ -1,5 +1,5 @@
 /* ServiceCard.js */
-export function renderServiceCard(s) {
+function renderServiceCard(s) {
   return `
     <article class="service-card tone-${s.tone}">
       <h3>${s.title}</h3>

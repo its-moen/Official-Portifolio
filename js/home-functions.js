@@ -1,8 +1,6 @@
 /* home-functions.js */
-import { isFinePointer, isCoarsePointer } from "./general-functions.js";
-import { HERO_PHRASES } from "../content/site-data.js";
 
-export function initPreloader() {
+function initPreloader() {
   const pre = document.getElementById("preloader");
   const letters = pre.querySelectorAll(".letter");
   letters.forEach((el, i) => (el.style.animationDelay = `${i * 0.04 + 0.1}s`));
@@ -10,7 +8,7 @@ export function initPreloader() {
   setTimeout(() => pre.classList.add("is-done"), 3200); // fallback
 }
 
-export function initCustomCursor() {
+function initCustomCursor() {
   if (!isFinePointer()) return;
   document.body.classList.add("has-custom-cursor");
   const dot = document.getElementById("cursorDot");
@@ -35,27 +33,215 @@ export function initCustomCursor() {
   });
 }
 
-export function initHeaderAndNav() {
+function buildMobileMenu(links) {
+  const rows = [...links]
+    .map((l, i) => `
+      <a class="mm-link" href="${l.getAttribute("href")}" data-nav="${l.dataset.nav}">
+        <span class="mm-num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="mm-label">${l.textContent.trim()}</span>
+        <span class="mm-arrow">${icon("arrow")}</span>
+      </a>`)
+    .join("");
+  const socials = SOCIALS.filter((s) => s.icon !== "pin")
+    .map((s) => `<a class="mm-social social-${s.icon}" href="${s.href}" aria-label="${s.label}">${icon(s.icon)}</a>`)
+    .join("");
+  const menu = document.createElement("div");
+  menu.className = "mobile-menu";
+  menu.id = "mobileMenu";
+  menu.setAttribute("aria-hidden", "true");
+  menu.setAttribute("inert", "");
+  menu.innerHTML = `
+    <div class="mm-top"><span class="mm-brand"><i></i>Portfolio</span><button type="button" class="mm-close" aria-label="Close menu"></button></div>
+    <nav class="mm-nav" aria-label="Main menu">${rows}</nav>
+    <div class="mm-foot">
+      <h2>Let&rsquo;s connect</h2>
+      <div class="mm-socials">${socials}</div>
+      <p class="mm-loc">Kampala, Uganda</p>
+    </div>`;
+  document.body.appendChild(menu);
+  return menu;
+}
+
+function initHeaderAndNav() {
   const header = document.getElementById("siteHeader");
   const toggle = document.getElementById("navToggle");
   const nav = document.getElementById("mainNav");
-  const currentLabel = document.getElementById("navCurrentLabel");
   const links = nav.querySelectorAll(".nav-link");
 
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+  const onScroll = () => { if (!document.body.classList.contains("menu-open")) header.classList.toggle("is-scrolled", window.scrollY > 12); };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  toggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-  });
-  links.forEach((l) =>
-    l.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+  const menu = buildMobileMenu(links);
+  const stage = document.getElementById("pageStage");
+  const menuLinks = menu.querySelectorAll(".mm-link");
+  const phone = window.matchMedia("(max-width: 760px)");
+  const SPAN = 0.55;
+  let savedY = 0;
+  let closeTimer = 0;
+  let isOpen = false;
+  let gesture = null;
+
+  if (stage && !stage.querySelector(".stage-veil")) {
+    const veil = document.createElement("button");
+    veil.type = "button";
+    veil.className = "stage-veil";
+    veil.setAttribute("aria-label", "Close menu");
+    veil.addEventListener("click", () => setMenu(false));
+    stage.appendChild(veil);
+  }
+
+  function prepare() {
+    clearTimeout(closeTimer);
+    if (!document.body.classList.contains("menu-open")) {
+      savedY = window.scrollY;
+      document.body.classList.add("menu-open");
+      if (stage) {
+        stage.style.setProperty("--sy", savedY + "px");
+        stage.classList.add("is-3d");
+        void stage.offsetWidth;
+      }
+    }
+    const current = [...links].find((l) => l.classList.contains("is-active"));
+    menuLinks.forEach((m) => m.classList.toggle("is-current", !!current && m.dataset.nav === current.dataset.nav));
+    menu.classList.add("is-open");
+    menu.removeAttribute("inert");
+    menu.setAttribute("aria-hidden", "false");
+  }
+
+  function settleOpen() {
+    isOpen = true;
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close menu");
+    if (stage) stage.classList.add("is-open");
+  }
+
+  function settleClosed() {
+    isOpen = false;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
+    menu.classList.remove("is-open");
+    menu.setAttribute("inert", "");
+    menu.setAttribute("aria-hidden", "true");
+    if (stage) stage.classList.remove("is-open");
+    closeTimer = setTimeout(() => {
+      if (stage) {
+        stage.classList.remove("is-3d");
+        stage.style.removeProperty("--sy");
+      }
+      document.body.classList.remove("menu-open");
+      window.scrollTo({ top: savedY, behavior: "instant" });
+    }, stage ? 860 : 0);
+  }
+
+  function setMenu(open) {
+    if (open === isOpen) return;
+    if (open) {
+      prepare();
+      requestAnimationFrame(settleOpen);
+      setTimeout(() => menuLinks[0].focus({ preventScroll: true }), 350);
+    } else {
+      settleClosed();
+      toggle.focus({ preventScroll: true });
+    }
+  }
+
+  toggle.addEventListener("click", () => setMenu(!isOpen));
+  menu.querySelector(".mm-close").addEventListener("click", () => setMenu(false));
+  menuLinks.forEach((l) =>
+    l.addEventListener("click", (e) => {
+      const href = l.getAttribute("href");
+      if (href.startsWith("#")) {
+        e.preventDefault();
+        setMenu(false);
+        const target = document.querySelector(href);
+        setTimeout(() => target && target.scrollIntoView({ behavior: "smooth" }), 900);
+      }
     })
   );
+  document.addEventListener("keydown", (e) => {
+    if (!isOpen) return;
+    if (e.key === "Escape") return setMenu(false);
+    if (e.key !== "Tab") return;
+    const items = [...menu.querySelectorAll("button, a")];
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+  links.forEach((l) => l.addEventListener("click", () => setMenu(false)));
+
+  /* Swipe */
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
+  function blocked(el) {
+    if (!el || !el.closest) return true;
+    if (el.closest("select, dialog, [data-no-swipe]")) return true;
+    if (el.closest("input, textarea") && el === document.activeElement) return true;
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const o = getComputedStyle(n).overflowX;
+      if ((o === "auto" || o === "scroll") && n.scrollWidth > n.clientWidth + 2) return true;
+    }
+    return false;
+  }
+
+  function paint(p) {
+    stage.style.transform = `perspective(1300px) translate3d(${-84 * p}%,0,${-260 * p}px) rotateY(${30 * p}deg)`;
+    stage.style.borderRadius = 28 * p + "px";
+    stage.style.boxShadow = `24px 24px 70px rgba(0,0,0,${0.55 * p})`;
+  }
+
+  function clearPaint() {
+    stage.style.transition = "";
+    void stage.offsetWidth;
+    stage.style.transform = "";
+    stage.style.borderRadius = "";
+    stage.style.boxShadow = "";
+  }
+
+  if (stage) {
+    document.addEventListener("touchstart", (e) => {
+      if (!phone.matches || e.touches.length !== 1 || blocked(e.target) || document.querySelector("dialog[open]")) { gesture = null; return; }
+      const t = e.touches[0];
+      gesture = { x: t.clientX, y: t.clientY, px: t.clientX, pt: performance.now(), v: 0, mode: "wait", wasOpen: isOpen, p: isOpen ? 1 : 0 };
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (!gesture) return;
+      const t = e.touches[0];
+      const dx = t.clientX - gesture.x;
+      const dy = t.clientY - gesture.y;
+      if (gesture.mode === "wait") {
+        if (Math.hypot(dx, dy) < 10) return;
+        const sideways = Math.abs(dx) > Math.abs(dy) * 1.3;
+        const right = gesture.wasOpen ? dx > 0 : dx < 0;
+        if (!sideways || !right) { gesture = null; return; }
+        gesture.mode = "drag";
+        if (!gesture.wasOpen) prepare();
+        stage.style.transition = "none";
+      }
+      if (e.cancelable) e.preventDefault();
+      const now = performance.now();
+      gesture.v = (t.clientX - gesture.px) / Math.max(1, now - gesture.pt);
+      gesture.px = t.clientX;
+      gesture.pt = now;
+      const span = window.innerWidth * SPAN;
+      gesture.p = gesture.wasOpen ? 1 - clamp(dx / span, 0, 1) : clamp(-dx / span, 0, 1);
+      paint(gesture.p);
+    }, { passive: false });
+
+    const endGesture = () => {
+      if (!gesture || gesture.mode !== "drag") { gesture = null; return; }
+      const { p, v, wasOpen } = gesture;
+      gesture = null;
+      const goOpen = wasOpen ? !(p < 0.65 || v > 0.6) : (p > 0.35 || v < -0.6);
+      clearPaint();
+      if (goOpen) settleOpen();
+      else settleClosed();
+    };
+    document.addEventListener("touchend", endGesture);
+    document.addEventListener("touchcancel", endGesture);
+  }
 
   const sectionIds = ["home", "projects", "contact"];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
@@ -64,7 +250,6 @@ export function initHeaderAndNav() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         links.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === entry.target.id));
-        if (currentLabel) currentLabel.textContent = entry.target.dataset.label || entry.target.id;
       });
     },
     { rootMargin: "-45% 0px -45% 0px" }
@@ -72,7 +257,7 @@ export function initHeaderAndNav() {
   sections.forEach((s) => spy.observe(s));
 }
 
-export function initSectionDotNav() {
+function initSectionDotNav() {
   const dots = document.querySelectorAll(".section-nav button");
   const targets = Array.from(dots).map((d) => document.getElementById(d.dataset.target)).filter(Boolean);
 
@@ -94,9 +279,10 @@ export function initSectionDotNav() {
   targets.forEach((t) => spy.observe(t));
 }
 
-export function initScrollProgress() {
+function initScrollProgress() {
   const fill = document.getElementById("scrollProgressFill");
   const update = () => {
+    if (document.body.classList.contains("menu-open")) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     fill.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
   };
@@ -105,7 +291,7 @@ export function initScrollProgress() {
   window.addEventListener("resize", update);
 }
 
-export function initRevealOnScroll() {
+function initRevealOnScroll() {
   const targets = document.querySelectorAll(".reveal-lines, .reveal-up, .reveal-morph");
   const observer = new IntersectionObserver(
     (entries, obs) => {
@@ -121,7 +307,7 @@ export function initRevealOnScroll() {
   targets.forEach((t) => observer.observe(t));
 }
 
-export function initHeroTyping() {
+function initHeroTyping() {
   const el = document.getElementById("heroTyping");
   let phraseIndex = 0, charIndex = 0, deleting = false;
 
@@ -141,7 +327,7 @@ export function initHeroTyping() {
   tick();
 }
 
-export function initHeroParallax() {
+function initHeroParallax() {
   const figure = document.querySelector(".hero-figure");
   const photo = document.getElementById("heroPhoto");
   if (!figure || isCoarsePointer()) return;
@@ -157,7 +343,7 @@ export function initHeroParallax() {
   });
 }
 
-export function initSubscribeForm() {
+function initSubscribeForm() {
   const form = document.getElementById("subscribeForm");
   const feedback = document.getElementById("formFeedback");
   form.addEventListener("submit", (e) => {

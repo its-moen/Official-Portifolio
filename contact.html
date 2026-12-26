@@ -14,7 +14,6 @@
 <body>
 
 <!-- Particle background -->
-<canvas id="pageParticles" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none;"></canvas>
 
 <!-- Preloader -->
 <div class="preloader" id="preloader" aria-hidden="true">
@@ -31,6 +30,10 @@
 <!-- Scroll progress -->
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressFill"></span></div>
 
+<!-- Page stage -->
+<div class="page-stage" id="pageStage"><div class="stage-inner">
+<canvas id="pageParticles" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none;"></canvas>
+
 <!-- Header -->
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
@@ -43,12 +46,7 @@
       <a href="projects.html" class="nav-link" data-nav="projects">Projects</a>
       <a href="contact.html" class="nav-link nav-cta is-active" data-nav="contact">Contact</a>
     </nav>
-    <div class="mobile-nav-group">
-      <span class="nav-current-label" id="navCurrentLabel">Contact</span>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -105,7 +103,15 @@
     <p>&copy; 2026 Moen. All rights reserved.</p>
   </div>
 </footer>
+</div></div>
 
-<script type="module" src="js/contact.js"></script>
+<script>setTimeout(function(){var p=document.getElementById("preloader");if(p)p.classList.add("is-done")},4000)</script>
+<script src="js/general-functions.js" defer></script>
+<script src="content/site-data.js" defer></script>
+<script src="content/components/ParticleField.js" defer></script>
+<script src="content/components/SocialLink.js" defer></script>
+<script src="js/home-functions.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+<script src="js/contact.js" defer></script>
 </body>
 </html>

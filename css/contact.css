@@ -19,7 +19,12 @@
 .contact-direct-link{ font-family:var(--font-display); font-size:22px; color:var(--plum); }
 .contact-side-block p{ color:var(--ink-muted); }
 .contact-side-block .social-link{ color:var(--ink); }
-.contact-side-block .social-link .icon{ color:var(--plum); }
+.contact-side-block .social-twitter{ --brand:#111111; }
+.contact-side-block .social-linkedin{ --brand:#0a66c2; }
+.contact-side-block .social-instagram{ --brand:#e1306c; }
+.contact-side-block .social-phone{ --brand:var(--plum); }
+.contact-side-block .social-whatsapp{ --brand:#25d366; }
+.contact-side-block .social-pin{ --brand:#ea4335; }
 
 @media (max-width:860px){
   .contact-layout{ grid-template-columns:1fr; }

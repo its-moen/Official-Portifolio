@@ -1,7 +1,6 @@
 /* AccordionItem.js */
-import { icon } from "../../js/general-functions.js";
 
-export function renderAccordionItem(w, i) {
+function renderAccordionItem(w, i) {
   return `
     <div class="accordion-item" data-index="${i}">
       <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-${i}">
@@ -14,7 +13,7 @@ export function renderAccordionItem(w, i) {
     </div>`;
 }
 
-export function initAccordion(root) {
+function initAccordion(root) {
   const items = root.querySelectorAll(".accordion-item");
   items.forEach((item) => {
     const trigger = item.querySelector(".accordion-trigger");
