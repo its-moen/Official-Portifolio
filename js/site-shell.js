@@ -1,11 +1,12 @@
-/* site-shell.js: shared page shell (particles, preloader, cursor, header, scroll progress) */
+/* site-shell.js: shared page shell (particles, loader, cursor, header, scroll progress) */
 
 function safely(step) {
   try { step(); } catch (err) { console.error(err); }
 }
 
 function initSiteShell() {
-  safely(initPreloader);
+  safely(initLoader);
+  safely(initProtect);
   safely(() => {
     const canvas = document.getElementById("pageParticles");
     if (!canvas) return;

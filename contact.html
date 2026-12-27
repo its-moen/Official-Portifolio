@@ -4,10 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact | Moen</title>
+<link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<meta name="theme-color" content="#300F2B">
 <meta name="description" content="Get in touch with Moen, a full-stack developer in Kampala, Uganda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340;9..144,470;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340;9..144,470;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="content/loading-settings.js"></script>
+<script>try{if(sessionStorage.getItem("moen.nav")){sessionStorage.removeItem("moen.nav");document.documentElement.classList.add("nav-arrival")}}catch(e){}</script>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/contact.css">
 </head>
@@ -15,13 +21,17 @@
 
 <!-- Particle background -->
 
-<!-- Preloader -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <div class="preloader-mark">
-    <span class="letter">P</span><span class="letter">o</span><span class="letter">r</span><span class="letter">t</span><span class="letter">f</span><span class="letter">o</span><span class="letter">l</span><span class="letter">i</span><span class="letter">o</span>
+<!-- Loading -->
+<div class="page-skel" id="pageSkel" aria-hidden="true">
+  <div class="sk-wrap">
+    <div class="sk-nav"><div class="sk-row"><div class="sk"></div><div class="sk r" style="width:90px;height:14px"></div></div><div class="sk-row sk-links"><div class="sk r" style="width:50px;height:12px"></div><div class="sk r" style="width:60px;height:12px"></div><div class="sk r" style="width:90px;height:34px"></div></div><div class="sk c sk-burger"></div></div>
+    <div class="sk" style="width:min(300px,70%);height:44px;margin-top:20px"></div>
+    <div class="sk r" style="width:min(480px,90%);height:12px;margin-top:18px"></div>
+    <div class="sk-form"><div class="sk r"></div><div class="sk r"></div><div class="sk r"></div><div class="sk sq tall"></div><div class="sk r" style="width:180px;height:46px"></div></div>
   </div>
-  <div class="preloader-bar"><span></span></div>
 </div>
+<div class="page-loader" id="pageLoader" aria-hidden="true"><div class="pl-name"></div><div class="pl-slogan"></div></div>
+<script>(function(){var n=LOADING.pageNames[(location.pathname.split("/").pop()||"index.html").toLowerCase()]||"";var l=document.getElementById("pageLoader");l.querySelector(".pl-name").textContent=n;l.querySelector(".pl-slogan").textContent=LOADING.slogan})()</script>
 
 <!-- Cursor -->
 <div class="cursor-dot" id="cursorDot"></div>
@@ -38,7 +48,7 @@
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a href="index.html" class="brand" id="brandMark">
-      <span class="brand-mark"></span>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="logoMaskNav"><rect width="64" height="64" fill="#fff"/><path fill="#000" transform="translate(32 32) scale(1.12) translate(-32 -32)" d="M14 49V15h9.5L32 30l8.5-15H50v34h-8.5V29.5L34 42h-4l-7.5-12.5V49z"/></mask></defs><rect width="64" height="64" rx="15" fill="currentColor" mask="url(#logoMaskNav)"/></svg>
       <span class="brand-word">Portfolio</span>
     </a>
     <nav class="main-nav" id="mainNav">
@@ -105,12 +115,15 @@
 </footer>
 </div></div>
 
-<script>setTimeout(function(){var p=document.getElementById("preloader");if(p)p.classList.add("is-done")},4000)</script>
+<script>setTimeout(function(){var s=document.getElementById("pageSkel"),p=document.getElementById("pageLoader");if(s)s.classList.add("is-done");if(p)p.classList.add("is-exit")},LOADING.maxWaitMs+1500)</script>
 <script src="js/general-functions.js" defer></script>
 <script src="content/site-data.js" defer></script>
 <script src="content/components/ParticleField.js" defer></script>
 <script src="content/components/SocialLink.js" defer></script>
 <script src="js/home-functions.js" defer></script>
+<script src="content/protection-settings.js" defer></script>
+<script src="js/protect.js" defer></script>
+<script src="js/loader.js" defer></script>
 <script src="js/site-shell.js" defer></script>
 <script src="js/contact.js" defer></script>
 </body>

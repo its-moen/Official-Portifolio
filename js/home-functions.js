@@ -1,13 +1,5 @@
 /* home-functions.js */
 
-function initPreloader() {
-  const pre = document.getElementById("preloader");
-  const letters = pre.querySelectorAll(".letter");
-  letters.forEach((el, i) => (el.style.animationDelay = `${i * 0.04 + 0.1}s`));
-  window.addEventListener("load", () => setTimeout(() => pre.classList.add("is-done"), 1500));
-  setTimeout(() => pre.classList.add("is-done"), 3200); // fallback
-}
-
 function initCustomCursor() {
   if (!isFinePointer()) return;
   document.body.classList.add("has-custom-cursor");
@@ -51,7 +43,7 @@ function buildMobileMenu(links) {
   menu.setAttribute("aria-hidden", "true");
   menu.setAttribute("inert", "");
   menu.innerHTML = `
-    <div class="mm-top"><span class="mm-brand"><i></i>Portfolio</span><button type="button" class="mm-close" aria-label="Close menu"></button></div>
+    <div class="mm-top"><span class="mm-brand"><svg class="mm-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="logoMaskMenu"><rect width="64" height="64" fill="#fff"/><path fill="#000" transform="translate(32 32) scale(1.12) translate(-32 -32)" d="M14 49V15h9.5L32 30l8.5-15H50v34h-8.5V29.5L34 42h-4l-7.5-12.5V49z"/></mask></defs><rect width="64" height="64" rx="15" fill="currentColor" mask="url(#logoMaskMenu)"/></svg>Portfolio</span><button type="button" class="mm-close" aria-label="Close menu"></button></div>
     <nav class="mm-nav" aria-label="Main menu">${rows}</nav>
     <div class="mm-foot">
       <h2>Let&rsquo;s connect</h2>

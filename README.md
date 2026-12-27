@@ -57,7 +57,7 @@ js/
 
 content/
   site-data.js           All page content lives here: see "Editing content" below
-  images/                 Image assets (profile.png, project images go here)
+  (images now live in the top-level assets/ folder, icons in logo/)
   components/             One reusable UI piece per file (see below)
 ```
 
@@ -93,7 +93,7 @@ This drives both the homepage's "Featured projects" preview and the full Project
   title: "My New Project",
   role: "React · Supabase",           // short tech line shown on the homepage card
   tone: "plum",                       // "plum" | "navy" | "amber": controls the card color
-  image: "",                          // optional: "content/images/my-project.jpg"
+  image: "",                          // optional: "assets/my-project.jpg"
   year: "2026",
   priority: 20,                       // lower number shows first; the top three are the homepage Featured projects
   summary: "One sentence for quick reference.",
@@ -137,7 +137,7 @@ The relevant code is the `submit` handler in `js/contact.js`: replace the fake s
 ## Known decisions / things worth knowing
 
 - **The old hero-corner 3D cube and the tendril accent were both explored and set aside.** The page-wide `ParticleField` background is the current direction. `TendrilAccent.js` is still in the project, unused, in case you want to reconsider it.
-- **`profile.png` is a placeholder.** Drop your real photo into `content/images/` under that exact filename to replace it.
+- **`profile.png` is a placeholder.** Drop your real photo into `assets/` under that exact filename to replace it.
 - **Nav scroll-spy on `index.html`:** the "Projects" and "Contact" nav links now point to the dedicated pages, but the homepage's own `#projects` and footer sections still exist for the on-page preview and still get scroll-spy highlighting as you scroll past them. This is intentional (the sections are still there), just worth knowing if the nav highlight behavior looks slightly different from a single-purpose nav.
 - **ES modules require a local server**: see "Running it locally" above. This has caused confusion before (stale-cache symptoms that were actually a missing-server issue): if something "looks like the old version," check the browser console for module-loading errors first.
 - **A MySQL-backed version is being considered** (see `CHECKPOINTS.md`) as a possible future direction alongside, or instead of, the headless-CMS path explored at Checkpoint 2. Not started: parked for later, same as the CMS thread.
@@ -147,7 +147,7 @@ The relevant code is the `submit` handler in `js/contact.js`: replace the fake s
 ## Suggested next steps
 
 - Review `projects.html` and `contact.html` and give feedback: both are first drafts.
-- Fill in the 20 placeholder projects (`project-04`–`project-23`) with real titles, descriptions, and links as they come in.
+- Fill in the 20 placeholder projects (`project-04`-`project-23`) with real titles, descriptions, and links as they come in.
 - Fill in real `liveUrl` / `repoUrl` / `image` values for each project once you have them.
 - Connect the contact form to a real email service.
 - Replace `profile.png` with your actual photo.
@@ -171,8 +171,8 @@ projects.html shows category tiles, a search box with suggestions, a Type dropdo
         title: "My new project",
         role: "React | Node.js",
         tone: "plum",
-        image: "content/images/my-new-project.jpg",
-        gallery: ["content/images/shot1.jpg", "content/images/shot2.jpg"],
+        image: "assets/my-new-project.jpg",
+        gallery: ["assets/shot1.jpg", "assets/shot2.jpg"],
         year: "2026",
         priority: 20,
         summary: "One line used by search.",
@@ -196,3 +196,85 @@ To add a new page, copy an existing page's structure:
 - load the same scripts as the other pages (general-functions, site-data, ParticleField, SocialLink, home-functions, site-shell) before the page's own script
 
 Social icons use their company colours (Instagram uses its gradient) and glow on hover. Colours are the `.social-*` rules in css/styles.css.
+
+
+## Category images, search and settings
+
+### Category tile photos
+Tiles are drawn with an icon by default. To use a photo, drop it in `assets/categories/` (landscape, about 16:10, 800x500 is plenty) and add a line in `content/project-categories.js`:
+
+```js
+const TILE_PHOTOS = {
+  "Websites": "assets/categories/websites.jpg",
+  "Mobile Apps": "assets/categories/mobile.jpg"
+};
+```
+
+The key must match the category name exactly. If a photo is missing or fails to load, the drawn tile is shown instead.
+
+### Project images
+Put files in `assets/projects/`, then set `image` (card cover) and `gallery` (extra shots in the detail dialog) on the project in `content/site-data.js`:
+
+```js
+image: "assets/projects/shop-cover.jpg",
+gallery: ["assets/projects/shop-1.jpg", "assets/projects/shop-2.jpg"],
+```
+
+Broken gallery images are removed and a broken cover falls back to the drawn tile.
+
+### Categories and types
+All in `content/project-categories.js`:
+- `PROJECT_CATEGORIES`: `[name, colour, icon path]`. A project's `category` must match the name exactly.
+- `CATEGORY_PRIORITY`: order of the tiles.
+- `FEATURED_TILES`: tiles shown before "More" (the All tile counts as one).
+- `PROJECT_KINDS`: the Type options per category. A project's `kind` must match exactly.
+- `SEARCH_WORDS`: extra words that jump to a category when typed or clicked.
+- `FREQUENT_SEARCHES`: the "Frequently searched" hints under the search box.
+
+Picking a hint, typing an exact match, or choosing a Type selects the matching category automatically. Clearing the search returns to All.
+
+### Search history
+The "Recent" hints are stored in the visitor's browser (localStorage key `moen.searchHistory`, last 5). The Clear link removes them. Nothing is sent anywhere.
+
+### Logo and tab icon
+The M logo files live in the `logo/` folder: `favicon.svg` (tab icon), `favicon-32.png` and `apple-touch-icon.png` (phones). The nav and menu logos are inline SVGs in the page headers and in `buildMobileMenu` (`js/home-functions.js`). To change the letter, replace the path in the mask in each place. The tile colour is `#300F2B`.
+
+### WhatsApp button
+"Start a conversation" uses the class `btn-whatsapp` (official green `#25D366`). It links to `contact.html`; once your number is in `SOCIALS`, change its `href` to your `https://wa.me/...` link.
+
+
+## Loading settings
+
+Everything about loading lives in `content/loading-settings.js`, in one `LOADING` object (times in milliseconds):
+- `skeletonMs`: how long the shimmering grey wireframe stays on a first visit or refresh (2500 = 2.5 seconds).
+- `waitForAssets` and `maxWaitMs`: keep the wireframe until the page assets have loaded, but never longer than `maxWaitMs`.
+- `shimmerMs` and `revealMs`: shimmer speed and how long the left to right reveal takes.
+- `pageLoaderLeaveMs` and `pageLoaderHoldMs`: the purple loader when moving between pages (slide in, and how long it holds on the new page).
+- `slogan`: the small light line under the page name on the purple loader.
+- `pageNames`: the name shown for each page. Add a line here when you add a new page.
+
+The wireframe shapes are the `page-skel` block near the top of each HTML page. Move between pages with the nav and you get the purple loader with the page name; open or refresh a page and you get the wireframe.
+
+## Project cards and the header
+
+Project cards on the Projects page are dark, with the image fading into the card (`css/projects.css`, `.work-card img` mask). Change `linear-gradient(#000 40%, transparent 100%)` to start the fade earlier or later, and the card colour `#1d141c` for a different dark. After scrolling, the header turns frosted; hover, focus or a click returns it to normal (`.site-header.is-scrolled` in `css/styles.css`).
+
+
+## Folders for images and logos
+
+- `assets/` holds every image: `assets/profile.png` (your photo), `assets/categories/` (category tile photos) and `assets/projects/` (project covers and galleries).
+- `logo/` holds the icons: `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
+
+Paths in the code start with `assets/...` and `logo/...`.
+
+## Protection settings
+
+All restrictions are in `content/protection-settings.js` and run from `js/protect.js`. Each can be turned off with `false`, and the pages they apply to are listed by file name.
+
+- **Profile photo:** drawn onto a canvas with a faint repeating watermark (`watermarkText`, `watermarkOpacity`). There is no image tag, so no right-click save, drag, long-press save, or "open image in new tab". A screenshot of it still carries the watermark.
+- **Images and cards:** no right-click, drag or long-press save (`imagesNoSave`).
+- **Home page:** text cannot be selected (`noSelectPages`), right-click is off (`noContextMenuPages`), and the whole page is hidden behind a plain shield when the window loses focus or the tab is hidden (`hideOnBlur`), when Print Screen is pressed, or when the Mac screenshot keys are used (`hideOnPrintScreenMs`). The Windows snipping tool (Win+Shift+S) takes focus from the page, so it triggers the shield too.
+- **All pages:** printing shows a blank page (`blockPrint`), and Ctrl or Cmd + S, P, U and the developer tool shortcuts are blocked.
+
+### What this cannot do
+A website cannot truly stop a screenshot or screen recording. A phone's own screenshot buttons, a camera pointed at the screen, OS level screen recording, and anyone who opens the browser menu or disables JavaScript are all outside what a page can see or block. These settings deter casual saving and copying and make a stolen image carry your watermark. For real protection of your photo, publish a smaller, pre-watermarked copy (about 600px wide) as `assets/profile.png` and keep the original private.

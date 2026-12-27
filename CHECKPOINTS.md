@@ -11,7 +11,7 @@ Built on top of Checkpoint 1. Changes:
 - **Renamed the site from Kezia to Moen** throughout: titles, meta descriptions, hero heading, footer copyright, contact email, social handles. This portfolio is now Moen's.
 - **Photo path reverted to `content/images/profile.png`** (was briefly `profile1.png` at Checkpoint 1).
 - **All explanatory comments stripped.** Every file now carries only bare section-marker comments: `/* HEADER */`-style one-liners in CSS/JS, `<!-- Hero -->`-style one-liners in HTML. No JSDoc, no inline explanations, no prose. Intentional, for sharing the code as a learning example: minimal noise, file names and README carry the explanation instead.
-- **`PROJECTS` expanded from 3 to 23 entries**, plus a new `featured` boolean field so the homepage teaser grid can show a handful (currently the original 3) while the full Projects page lists all 23. The 20 new entries (`project-04`–`project-23`) are empty placeholders: see README → "Adding a project" for exactly which fields to fill in and where links go.
+- **`PROJECTS` expanded from 3 to 23 entries**, plus a new `featured` boolean field so the homepage teaser grid can show a handful (currently the original 3) while the full Projects page lists all 23. The 20 new entries (`project-04`-`project-23`) are empty placeholders: see README → "Adding a project" for exactly which fields to fill in and where links go.
 - Projects and Contact pages carried forward unchanged in structure/behavior, just re-themed to Moen.
 
 **Noted but not started:** a MySQL-backed version is under consideration (Workbench mentioned) as a possible alternative or complement to the Checkpoint 2 headless-CMS direction. Nothing built yet: parked here so it isn't lost, same treatment as Checkpoint 2.
@@ -57,6 +57,15 @@ What it showed:
 
 ## Checkpoint 4: Projects, skills, menu and socials
 Projects page rebuilt from the Projects preview 2.1 design with two sample projects per category and Featured chosen by priority; 3D page push mobile menu with swipe; hover glow and company colour social icons (WhatsApp, LinkedIn logos, Instagram gradient); Have an idea block on the Projects page. Projects page design: category tiles, search with suggestions, Type dropdown, sharp card grid and a detail dialog. Scripts converted to plain scripts so pages work when opened from disk. Home Skills section regrouped into filterable categories.
+
+## Checkpoint 5: Search hints, logo and WhatsApp
+Shimmering grey hint rows under the search (Recent and Frequently searched), no search dropdown, search history in localStorage, auto-select of category from hints, typing and Type, M cutout logo and favicon, official WhatsApp green CTA, image folders and README guide for category and project images.
+
+## Checkpoint 6: Loading, card fade, frosted header
+Shimmering grey wireframe on first visit (2.5s, set in content/loading-settings.js) replaces the old letter preloader. Moving between pages shows the full purple loader with the page name and the slogan in small light text. Projects page cards: individual neumorphic shadows, sharp corners, larger image fading into a dark detail area with white text. Header turns frosted on scroll and returns to normal on hover, focus or click.
+
+## Checkpoint 7: Folders and protection
+Images moved to `assets/`, icons to `logo/`. Profile photo is drawn on a watermarked canvas (no image tag to save). Protection settings in `content/protection-settings.js`: no right-click, drag, selection or print; save and developer shortcuts blocked; the Home page is covered by a shield on window blur, tab hide and screenshot keys. Real limits are listed in the README.
 
 ## To check after deploy (real devices)
 - iPhone Safari and Android Chrome: open and close the 3D menu with the button, with a swipe, and by tapping the pushed back page

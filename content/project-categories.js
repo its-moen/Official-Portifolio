@@ -25,7 +25,7 @@ const CATEGORY_PRIORITY = {
   "Embedded Systems": 120, "Graphic Design": 130, "Document Editing": 140, "OS Installation": 150, "Hardware Repair": 160,
 };
 
-/* TILE_PHOTOS: "Category name": "content/images/file.jpg" */
+/* TILE_PHOTOS: "Category name": "assets/file.jpg" */
 const TILE_PHOTOS = {};
 
 /* FEATURED_TILES: how many category tiles show before the More button. */
@@ -63,3 +63,6 @@ const SEARCH_WORDS = {
   "OS Installation": ["Windows", "Ubuntu", "Kali", "Parrot"],
   "Document Editing": ["Word", "Excel", "PowerPoint", "LaTeX"],
 };
+
+/* FREQUENT_SEARCHES: the grey shimmering hints shown under the search box. Each word should match a SEARCH_WORDS entry, a category name or a Type so it can pick the right category. */
+const FREQUENT_SEARCHES = ["website", "mobile app", "UI design", "POS", "Arduino", "Windows"];
