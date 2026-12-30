@@ -26,7 +26,24 @@ const CATEGORY_PRIORITY = {
 };
 
 /* TILE_PHOTOS: "Category name": "assets/file.jpg" */
-const TILE_PHOTOS = {};
+const TILE_PHOTOS = {
+    "All": "assets/categories/files.jpeg",
+  "Websites": "assets/categories/web.jpeg",
+  "POS, ERP & MRP": "assets/categories/POS.jpeg",
+  "Mobile Apps": "assets/categories/app.jpeg",
+  "Watch Apps": "assets/categories/watch2.jpeg",
+  "UI/UX":"assets/categories/UIUX.jpeg",
+  "Wireframes": "assets/categories/UIUX5.jpeg",
+  "Plugins": "assets/categories/UIUX3.jpeg",
+  "APIs & Integrations": "assets/categories/API.jpeg",
+  "AI & Machine Learning": "assets/categories/ML.jpeg",
+  "Desktop Apps": "assets/categories/app.jpeg",
+  "Graphic Design": "assets/categories/Graphics.jpeg",
+  "Embedded Systems": "assets/categories/HW3.jpeg",
+  "Hardware Repair": "assets/categories/HW.jpeg",
+  "OS Installation": "assets/categories/POS.jpeg",
+  "Document Editing": "assets/categories/docx.jpeg",
+};
 
 /* FEATURED_TILES: how many category tiles show before the More button. */
 const FEATURED_TILES = 3;
@@ -66,3 +83,23 @@ const SEARCH_WORDS = {
 
 /* FREQUENT_SEARCHES: the grey shimmering hints shown under the search box. Each word should match a SEARCH_WORDS entry, a category name or a Type so it can pick the right category. */
 const FREQUENT_SEARCHES = ["website", "mobile app", "UI design", "POS", "Arduino", "Windows"];
+
+
+
+/*
+ "Websites": "",
+  "POS, ERP & MRP": "",
+  "Mobile Apps": "",
+  "Watch Apps": "",
+  "UI/UX":"",
+  "Wireframes": "",
+  "Plugins": "",
+  "APIs & Integrations": "",
+  "AI & Machine Learning": "",
+  "Desktop Apps": "",
+  "Graphic Design": "",
+  "Embedded Systems": "",
+  "Hardware Repair": "",
+  "OS Installation": "",
+  "Document Editing": "",
+*/
